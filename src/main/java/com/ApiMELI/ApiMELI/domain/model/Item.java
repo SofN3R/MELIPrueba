@@ -18,10 +18,6 @@ public final class Item {
     private final int returnWindowDays;
     private final DeliveryInfo delivery;
 
-    // Aggregations / projections
-    private final List<Image> images;
-    private final List<ProductReview> reviews;
-    private final AttributesView attributes;
 
     public Item(UUID id,
                 UUID categoryId,
@@ -31,10 +27,7 @@ public final class Item {
                 String description,
                 int stock,
                 int returnWindowDays,
-                DeliveryInfo delivery,
-                List<Image> images,
-                List<ProductReview> reviews,
-                AttributesView attributes) {
+                DeliveryInfo delivery) {
         this.id = Objects.requireNonNull(id, "id must not be null");
         this.categoryId = Objects.requireNonNull(categoryId, "categoryId must not be null");
         this.sellerId = Objects.requireNonNull(sellerId, "sellerId must not be null");
@@ -44,9 +37,6 @@ public final class Item {
         this.stock = Math.max(stock, 0);
         this.returnWindowDays = Math.max(returnWindowDays, 0);
         this.delivery = delivery;
-        this.images = images == null ? List.of() : List.copyOf(images);
-        this.reviews = reviews == null ? List.of() : List.copyOf(reviews);
-        this.attributes = attributes;
     }
 
     public UUID getId() { return id; }
@@ -58,11 +48,5 @@ public final class Item {
     public int getStock() { return stock; }
     public int getReturnWindowDays() { return returnWindowDays; }
     public DeliveryInfo getDelivery() { return delivery; }
-    public List<Image> getImages() { return images; }
-    public List<ProductReview> getReviews() { return reviews; }
-    public AttributesView getAttributes() { return attributes; }
-
-
-
 
 }

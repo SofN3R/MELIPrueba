@@ -1,7 +1,6 @@
 package com.ApiMELI.ApiMELI.infrastructure.adapter.primary.controller.dto;
 
 
-import com.ApiMELI.ApiMELI.domain.VO.SpecialAttributeValue;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -10,6 +9,9 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
+/*
+ * DTO for the Item detail use case.
+ */
 @Getter
 @Setter
 public class ItemDetailResponse {
@@ -98,8 +100,11 @@ public class ItemDetailResponse {
         }
 
         public static final class SpecialAttributeValueDto {
+            public UUID id;
+            public UUID categoryId;
             public String displayName;
             public String value;
+            public String unit;
         }
     }
 

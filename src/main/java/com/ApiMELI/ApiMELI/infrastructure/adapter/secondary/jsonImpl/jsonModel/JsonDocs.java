@@ -1,4 +1,4 @@
-package com.ApiMELI.ApiMELI.infrastructure.adapter.secondary.jsonImpl;
+package com.ApiMELI.ApiMELI.infrastructure.adapter.secondary.jsonImpl.jsonModel;
 
 import java.util.List;
 
@@ -95,8 +95,11 @@ public final class JsonDocs {
     }
 
      public static final class SpecialAttributeDoc {
+        public String id;
+        public String categoryId;
         public String name;
         public String value;
+        public String unit;
     }
 
      public JsonDocs() {}

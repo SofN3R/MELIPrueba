@@ -1,5 +1,6 @@
 package com.ApiMELI.ApiMELI.domain.VO;
 
+
 public final class Rating {
     private final double average; // 0.0 - 5.0
     private final int count;

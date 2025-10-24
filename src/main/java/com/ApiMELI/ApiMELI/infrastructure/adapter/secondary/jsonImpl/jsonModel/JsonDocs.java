@@ -2,7 +2,7 @@ package com.ApiMELI.ApiMELI.infrastructure.adapter.secondary.jsonImpl.jsonModel;
 
 import java.util.List;
 
-/*
+/**
  * This class is used to store the JSON documents.
  */
 public final class JsonDocs {
@@ -41,6 +41,8 @@ public final class JsonDocs {
 
     public static final class RatingDoc {
         public Integer ratingValue;
+        public Integer count;
+        public Double average;
     }
 
     public static final class LocationDoc {
@@ -63,7 +65,7 @@ public final class JsonDocs {
         public int position;
     }
 
-     public static final class ItemVariantDoc {
+     public static final class  ItemVariantDoc {
         public String id;
         public String attributeViewId; // FK hacia attributes-view.id
         public String color;
@@ -77,15 +79,15 @@ public final class JsonDocs {
         public String itemId;
         public String authorUserId;
         public String message;
-        public RatingDoc productRating; // 1..5
+        public RatingDoc rating; // 1..5
         public String createdAt;    // ISO-8601 (Instant)
     }
 
      public static final class AttributesViewDoc {
-        public String id;                 // id del attributes view (opcional)
-        public String itemId;             // FK al item
+        public String id;
+        public String itemId;
         public GeneralAttributesDoc generalAttributes;      // { brand, model, color }
-        public List<SpecialAttributeDoc> specialAttributes; // lista de atributos especiales
+        public List<SpecialAttributeDoc> specialAttributes; // Special attributes list
     }
 
      public static final class GeneralAttributesDoc {

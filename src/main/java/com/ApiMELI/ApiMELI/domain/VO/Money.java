@@ -1,6 +1,8 @@
 package com.ApiMELI.ApiMELI.domain.VO;
 
 
+import com.ApiMELI.ApiMELI.domain.exception.ValidationException;
+
 import java.math.BigDecimal;
 import java.util.Objects;
 
@@ -20,7 +22,7 @@ public final class Money {
     public String getCurrencyCode() {
         String regex = "^[A-Z]{3}$";
         if (!currencyCode.matches(regex)) {
-            throw new IllegalArgumentException("currencyCode must be a valid ISO-4217 currency code");
+            throw new ValidationException("currencyCode must be a valid ISO-4217 currency code");
         }
         return currencyCode;
     }

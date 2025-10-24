@@ -10,16 +10,14 @@ public final class ItemVariant {
     private final String size;
     private final String sku;
     private final String stockVariant;
-    private final String stockItem;
 
-    public ItemVariant(UUID id, UUID attributeViewId, String color, String size, String sku, String stockVariant, String stockItem) {
+    public ItemVariant(UUID id, UUID attributeViewId, String color, String size, String sku, String stockVariant) {
         this.id = Objects.requireNonNull(id, "id must not be null");
         this.attributeViewId = attributeViewId;
         this.color = trimOrNull(color);
         this.size = trimOrNull(size);
         this.sku = sku;
         this.stockVariant = stockVariant;
-        this.stockItem = stockItem;
     }
 
     public UUID getId() { return id; }
@@ -28,7 +26,6 @@ public final class ItemVariant {
     public String getSize() { return size; }
     public String getSku() { return sku; }
     public String getStockVariant() { return stockVariant; }
-    public String getStockItem() { return stockItem; }
 
     private static String trimOrNull(String v) {
         if (v == null) return null;

@@ -18,16 +18,13 @@ import org.springframework.stereotype.Repository;
 import java.util.*;
 import java.util.stream.Collectors;
 
-/*
+/**
  *  Class that implements the ItemRepositoryImpl interface.
  */
 @Repository
 public class ItemRepositoryImpl implements ItemRepository {
 
-    // Cargador JSON
     private final JsonLoader loader = new JsonLoader();
-
-    // “Tablas” en memoria
     private final Map<UUID, ItemDoc> itemsById;
 
     public ItemRepositoryImpl() {
@@ -46,7 +43,7 @@ public class ItemRepositoryImpl implements ItemRepository {
         // Money
         Money money = DomainMappers.toDomainMoney(doc.price);
 
-        // Construir Item
+        // Build Item
         Item item = new Item(
                 UUID.fromString(doc.id),
                 UUID.fromString(doc.categoryId),

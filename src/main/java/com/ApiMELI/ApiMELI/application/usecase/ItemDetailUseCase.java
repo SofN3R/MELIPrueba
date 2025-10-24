@@ -1,6 +1,9 @@
 package com.ApiMELI.ApiMELI.application.usecase;
 
 import com.ApiMELI.ApiMELI.application.model.ItemDetailData;
+import com.ApiMELI.ApiMELI.domain.exception.EntityNotFoundException;
+import com.ApiMELI.ApiMELI.domain.exception.InvariantViolationException;
+import com.ApiMELI.ApiMELI.domain.exception.ValidationException;
 import com.ApiMELI.ApiMELI.domain.model.AttributesView;
 import com.ApiMELI.ApiMELI.domain.model.Category;
 import com.ApiMELI.ApiMELI.domain.model.Image;
@@ -46,20 +49,33 @@ public final class ItemDetailUseCase {
     }
 
     public Optional<ItemDetailData> execute(UUID itemId) {
-        if (itemId == null) throw new IllegalArgumentException("id must not be null");
+        if (itemId == null) throw new ValidationException("id must not be null");
         return itemRepository.findById(itemId).map(item -> {
-            Category category = categoryRepository.findById(item.getCategoryId()).orElse(null);
-            Seller seller = sellerRepository.findById(item.getSellerId()).orElse(null);
+            Category category = categoryRepository.findById(item.getCategoryId()).orElseThrow(() -> new EntityNotFoundException("Category not found"));
+            Seller seller = sellerRepository.findById(item.getSellerId()).orElseThrow(() -> new EntityNotFoundException("Seller not found"));
 
             // Related entities
             List<Image> images = imageRepository.findAllByItemId(itemId);
             List<ProductReview> reviews = reviewRepository.findAllByItemId(itemId);
-            AttributesView attributesView = attributesViewRepository.findByItemId(itemId).orElse(null);
-            List<ItemVariant> variants = itemVariantRepository.findAllByItemId(itemId);
 
+
+            // if attributesView is null, fail
+            AttributesView attributesView = attributesViewRepository.findByItemId(itemId).orElse(null);
+
+            // if attributesView is null, then there are no variants
+            UUID attributeViewId = attributesView != null ? attributesView.getId() : null;
+            if (attributeViewId == null) {
+                throw new InvariantViolationException("AttributesView not found for item " + itemId);
+            }
+            List<ItemVariant> variants = itemVariantRepository.findAllByAttributeViewId(attributeViewId);
 
             return new ItemDetailData(
-                    item,
+                    item.getId(),
+                    item.getName(),
+                    item.getPrice(),
+                    item.getDescription(),
+                    item.getStock(),
+                    item.getReturnWindowDays(),
                     category,
                     seller,
                     item.getDelivery(),

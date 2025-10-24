@@ -1,0 +1,34 @@
+[
+  {
+    "id": "79115281-4d1c-4f7a-97be-67682a233084",
+    "name": "Koaj",
+    "totalItemsSold": 12500,
+    "location": {
+      "country": "US",
+      "region": "CA",
+      "city": "San Francisco",
+      "address": "Market St 123"
+    },
+    "sellerRating": {
+      "ratingValue":  "",
+      "count":  12500,
+      "average": 4.4
+    }
+  },
+  {
+    "id": "6c38ae8e-6f38-4aca-92d1-7a18e2b1d471",
+    "name": "Xiaomi",
+    "totalItemsSold": 15680,
+    "location": {
+      "country": "US",
+      "region": "CA",
+      "city": "New York",
+      "address": "Market St 456"
+    },
+    "sellerRating": {
+      "ratingValue":  "",
+      "count":  15680,
+      "average": 4.1
+    }
+  }
+]

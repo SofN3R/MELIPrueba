@@ -1,0 +1,32 @@
+[
+  {
+    "id": "b5b65c9e-d3c1-4441-9423-19e9187c936d",
+    "categoryId": "3f6ae89f-6a06-42b1-8e31-7d870df46467",
+    "sellerId": "79115281-4d1c-4f7a-97be-67682a233084",
+    "name": "Nuevo Abrigo O For Mujer, Largo Extendido",
+    "price": { "amount": "278.900", "currency": "COP" },
+    "description": "Abrigo de algodón de longitud extendida for mujer, largo extendido por encima de la rodilla, suelto, a prueba de frío, cálido, grueso, con capucha.",
+    "stock": 25,
+    "returnWindowDays": 30,
+    "delivery": {
+      "estimatedDate": "2025-11-10",
+      "shippingCost": { "amount": "5.00", "currency": "USD" },
+      "importCost": { "amount": "0.00", "currency": "USD" }
+    }
+  },
+  {
+    "id": "08696e9b-8a19-44c8-a3a8-d781335851a3",
+    "categoryId": "c5caeba6-b871-45a8-9112-25f81a90450a",
+    "sellerId": "6c38ae8e-6f38-4aca-92d1-7a18e2b1d471",
+    "name": "Xiaomi Redmi Note 14 16gb Ram Cámara 108mpx - Color Gris",
+    "price": { "amount": "1350750", "currency": "COP" },
+    "description": "Diseño Elegante y Rendimiento Potente. Descubre el equilibrio perfecto entre funcionalida y calidad.",
+    "stock": 25,
+    "returnWindowDays": 30,
+    "delivery": {
+      "estimatedDate": "2025-11-10",
+      "shippingCost": { "amount": "10.00", "currency": "USD" },
+      "importCost": { "amount": "5.00", "currency": "USD" }
+    }
+  }
+]

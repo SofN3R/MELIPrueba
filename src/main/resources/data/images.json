@@ -1,0 +1,37 @@
+[
+  {
+    "id": "ba5ff257-d309-475c-bb0f-7e483bd8e537",
+    "itemId": "b5b65c9e-d3c1-4441-9423-19e9187c936d",
+    "url": "https://images.pexels.com/photos/54206/pexels-photo-54206.jpeg",
+    "altText": "Front view",
+    "position": 0
+  },
+  {
+    "id": "260dfbd3-cea3-429d-9c69-44b75ffe80ee",
+    "itemId": "b5b65c9e-d3c1-4441-9423-19e9187c936d",
+    "url": "https://images.pexels.com/photos/54206/pexels-photo-54206.jpeg",
+    "altText": "Side view",
+    "position": 1
+  },
+  {
+    "id": "d857774c-8b91-4bf2-a01d-908184687e04",
+    "itemId": "08696e9b-8a19-44c8-a3a8-d781335851a3",
+    "url": "https://images.pexels.com/photos/336948/pexels-photo-336948.jpeg",
+    "altText": "Side view",
+    "position": 0
+  },
+  {
+    "id": "96b74c14-120f-424d-95aa-e88a67a64129",
+    "itemId": "08696e9b-8a19-44c8-a3a8-d781335851a3",
+    "url": "https://images.pexels.com/photos/336948/pexels-photo-336948.jpeg",
+    "altText": "Side view",
+    "position": 1
+  },
+  {
+    "id": "6ef9e68c-0c3b-42d9-a170-2da71861b930",
+    "itemId": "08696e9b-8a19-44c8-a3a8-d781335851a3",
+    "url": "https://images.pexels.com/photos/336948/pexels-photo-336948.jpeg",
+    "altText": "Side view",
+    "position": 2
+  }
+]

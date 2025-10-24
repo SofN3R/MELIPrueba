@@ -2,7 +2,6 @@ package com.ApiMELI.ApiMELI.infrastructure.adapter.secondary.jsonImpl.helpers;
 
 import com.ApiMELI.ApiMELI.domain.VO.*;
 import com.ApiMELI.ApiMELI.domain.model.*;
-import com.ApiMELI.ApiMELI.domain.model.enums.RatingValue;
 import com.ApiMELI.ApiMELI.infrastructure.adapter.secondary.jsonImpl.jsonModel.JsonDocs.*;
 
 import java.math.BigDecimal;
@@ -12,7 +11,7 @@ import java.util.UUID;
 
 import static com.ApiMELI.ApiMELI.infrastructure.adapter.secondary.jsonImpl.helpers.Parsers.*;
 
-/*
+/**
  * Helper class to map domain objects from JSON to domain objects.
  */
 public class DomainMappers {
@@ -85,8 +84,8 @@ public class DomainMappers {
                 spcList.add(spc);
             }
         }
-
         return new AttributesView(
+                uuid(d.id),
                 uuid(d.itemId),
                 gnr,
                 spcList
@@ -94,13 +93,24 @@ public class DomainMappers {
 
     }
 
+    public static ItemVariant toDomainItemVariant(ItemVariantDoc d) {
+        return new ItemVariant(
+                uuid(d.id),
+                uuid(d.attributeViewId),
+                d.color,
+                d.size,
+                d.sku,
+                d.stockVariant
+        );
+    }
+
     public static ProductReview toDomainReview(ProductReviewDoc d) {
         return new ProductReview(
                 uuid(d.id),
                 uuid(d.itemId),
-                uuid(d.authorUserId),
+                d.authorUserId,
                 d.message,
-                toRatingValue(d.productRating != null ? d.productRating.ratingValue : null),
+                toDomainRating(d.rating),
                 instant(d.createdAt)
         );
     }
@@ -132,19 +142,22 @@ public class DomainMappers {
     }
 
     private static Rating toDomainRating(RatingDoc r) {
-        if (r == null || r.ratingValue == null) return new Rating(0.0, 0, 0);
-        // Si tienes average y count en datos, ajusta. De momento solo ratingValue.
-        return new Rating(0.0, 0, r.ratingValue);
+        if (r == null) return new Rating(0.0, 0, 0);
+        int ratingValue;
+        try {
+            // ratingValue puede venir null o como String en algunos JSON
+            if (r.ratingValue == null) {
+                ratingValue = 0;
+            } else {
+                ratingValue = r.ratingValue;
+            }
+        } catch (Exception ignore) {
+            ratingValue = 0;
+        }
+        double avg = r.average == null ? 0.0 : r.average;
+        int cnt = r.count == null ? 0 : r.count;
+        return new Rating(avg, cnt, ratingValue);
     }
 
-    public static RatingValue toRatingValue(Integer v) {
-        if (v == null) return RatingValue.ONE;
-        return switch (v) {
-            case 5 -> RatingValue.FIVE;
-            case 4 -> RatingValue.FOUR;
-            case 3 -> RatingValue.THREE;
-            case 2 -> RatingValue.TWO;
-            default -> RatingValue.ONE;
-        };
-    }
+
 }

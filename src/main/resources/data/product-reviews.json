@@ -1,0 +1,62 @@
+[
+  {
+    "id": "3a45dcec-6e22-4b2c-8548-3041e2772654",
+    "itemId": "b5b65c9e-d3c1-4441-9423-19e9187c936d",
+    "authorUserId": "99999999-9999-9999",
+    "message": "La tela es de buena calidad.",
+    "productRating": {
+      "ratingValue":  "5",
+      "count":  12501,
+      "average": 4.1
+    },
+    "createdAt": "2025-10-20T12:30:00Z"
+  },
+  {
+    "id": "c34a5488-eab7-487e-8e85-cb07faaa066e",
+    "itemId": "b5b65c9e-d3c1-4441-9423-19e9187c936d",
+    "authorUserId": "878787-8787-8787",
+    "message": "Llegó en el tiempo adecuado.",
+    "productRating": {
+      "ratingValue":  "4",
+      "count":  12502,
+      "average": 4.2
+    },
+    "createdAt": "2025-10-21T09:15:00Z"
+  },
+  {
+    "id": "4a8e736e-1d47-4275-bb31-6dcfd90ff4fd",
+    "itemId": "08696e9b-8a19-44c8-a3a8-d781335851a3",
+    "authorUserId": "565656-5656-5656",
+    "message": "La bateria dura mas 20 días!",
+    "rating": {
+      "ratingValue":  "4",
+      "count":  12503,
+      "average": 4.2
+    },
+    "createdAt": "2025-10-21T09:15:00Z"
+  },
+  {
+    "id": "b2be96bb-f7ee-4f2d-88ee-a0084ed6660f",
+    "itemId": "08696e9b-8a19-44c8-a3a8-d781335851a3",
+    "authorUserId": "878787-8787-8787",
+    "message": "La pantalla venia con manchas de color azul.",
+    "rating": {
+      "ratingValue":  "2",
+      "count":  15681,
+      "average": 3.9
+    },
+    "createdAt": "2025-10-21T09:15:00Z"
+  },
+  {
+    "id": "56c66681-a2f1-4b32-9501-74991b6890bf",
+    "itemId": "08696e9b-8a19-44c8-a3a8-d781335851a3",
+    "authorUserId": "878787-8787-8787",
+    "message": "La carga de la batería es lenta.",
+    "rating": {
+      "ratingValue":  "3",
+      "count":  15681,
+      "average": 4.0
+    },
+    "createdAt": "2025-10-21T09:15:00Z"
+  }
+]

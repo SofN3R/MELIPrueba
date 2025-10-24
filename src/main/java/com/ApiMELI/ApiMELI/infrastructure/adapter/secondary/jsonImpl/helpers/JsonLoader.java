@@ -7,7 +7,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.InputStream;
 import java.util.List;
 
-/*
+/**
  * Helper class to load JSON resources.
  */
 public class JsonLoader {

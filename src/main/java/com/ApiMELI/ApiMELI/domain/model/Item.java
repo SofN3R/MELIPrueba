@@ -2,8 +2,9 @@ package com.ApiMELI.ApiMELI.domain.model;
 
 import com.ApiMELI.ApiMELI.domain.VO.DeliveryInfo;
 import com.ApiMELI.ApiMELI.domain.VO.Money;
+import com.ApiMELI.ApiMELI.domain.exception.InvariantViolationException;
+import com.ApiMELI.ApiMELI.domain.exception.ValidationException;
 
-import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -45,8 +46,23 @@ public final class Item {
     public String getName() { return name; }
     public Money getPrice() { return price; }
     public String getDescription() { return description; }
-    public int getStock() { return stock; }
-    public int getReturnWindowDays() { return returnWindowDays; }
-    public DeliveryInfo getDelivery() { return delivery; }
+    public int getStock() {
+        if( stock <= 0 ) {
+            throw new InvariantViolationException("must exist at least one item");
+        }
+        return stock;
+    }
+    public int getReturnWindowDays() {
+        if( returnWindowDays <= 0 ) {
+            throw new InvariantViolationException("returnWindowDays must be greater than 0");
+        }
+        return returnWindowDays;
+    }
+    public DeliveryInfo getDelivery() {
+        if( delivery == null ) {
+            throw new InvariantViolationException("Iteam must have a delivery info");
+        }
+        return delivery;
+    }
 
 }

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "9ecef608-2d56-4f49-a88c-4656f4fd6ed3",
+    "categoryId": "3f6ae89f-6a06-42b1-8e31-7d870df46467",
+    "name": "Talla",
+    "value": "S,M,L,XL",
+    "unit": ""
+  },
+  {
+    "id": "36b47983-54ad-46b2-a74e-a5efe05bd02d",
+    "categoryId": "3f6ae89f-6a06-42b1-8e31-7d870df46467",
+    "name": "Material",
+    "value": "Algodón,Poliester,Nylon",
+    "unit": ""
+  },
+  {
+    "id": "f87b246c-ee81-4c67-962b-dbe7697364dd",
+    "categoryId": "c5caeba6-b871-45a8-9112-25f81a90450a",
+    "name": "Especificaciones técnicas",
+    "value": "Almacenamiento: 64GB,Memoria RAM: 8GB,Sistema operativo: Android 10,",
+    "unit": ""
+  },
+  {
+    "id": "8e986d78-9777-4960-8f36-79dbcc990de2",
+    "categoryId": "c5caeba6-b871-45a8-9112-25f81a90450a",
+    "name": "Pantalla",
+    "value": "Tamaño: 6'65,Frecuencia: 120 Hz",
+    "unit": ""
+  },
+  {
+    "id": "4a48c05c-75b4-423e-ac34-8a058bd4ca55",
+    "categoryId": "c5caeba6-b871-45a8-9112-25f81a90450a",
+    "name": "Batería",
+    "value": "Capacidad: 5,5 Ah,Duración: 23 días",
+    "unit": ""
+  }
+]

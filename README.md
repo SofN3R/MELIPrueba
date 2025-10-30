@@ -46,7 +46,8 @@ Ventajas:
 - Documentación viva: OpenAPI se genera desde código y se mantiene alineado con los controladores/DTOs.
 
 ## Cómo correr el proyecto y probar el servicio
-- Clonar el repositorio
-- Importar el proyecto en IntelliJ IDEA
-- Correr la clase `ItemDetailApplication`
-- Probar el endpoint `/items/{id}`
+- Instalar Docker
+- Ejecutar los siguientes comandos:
+  - 1. docker build . -t melidocker
+    - 2. docker run -d --name contmeli -p 9090:8080 melidocker
+- probar el servicio en: http://localhost:9090/swagger-ui/index.html o http://localhost:9090/api/v1/item-detail/{item-id}

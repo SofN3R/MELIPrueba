@@ -27,7 +27,21 @@ public final class Money {
         return currencyCode;
     }
 
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Money other)) return false;
+        return amount.compareTo(other.amount) == 0 &&
+                currencyCode.equals(other.currencyCode);
+    }
 
     @Override
-    public String toString() { return amount + " " + currencyCode; }
+    public int hashCode() {
+        return Objects.hash(amount.stripTrailingZeros(), currencyCode);
+    }
+
+    @Override
+    public String toString() {
+        return amount+" "+currencyCode;
+    }
 }

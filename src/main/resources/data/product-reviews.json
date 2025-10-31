@@ -4,7 +4,7 @@
     "itemId": "b5b65c9e-d3c1-4441-9423-19e9187c936d",
     "authorUserId": "99999999-9999-9999",
     "message": "La tela es de buena calidad.",
-    "productRating": {
+    "rating": {
       "ratingValue":  "5",
       "count":  12501,
       "average": 4.1
@@ -16,7 +16,7 @@
     "itemId": "b5b65c9e-d3c1-4441-9423-19e9187c936d",
     "authorUserId": "878787-8787-8787",
     "message": "Llegó en el tiempo adecuado.",
-    "productRating": {
+    "rating": {
       "ratingValue":  "4",
       "count":  12502,
       "average": 4.2

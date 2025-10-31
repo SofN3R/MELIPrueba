@@ -20,7 +20,7 @@ public final class ProductReview {
         this.itemId = Objects.requireNonNull(itemId, "itemId must not be null");
         this.authorId = Objects.requireNonNull(authorId, "authorId must not be null");
         this.message = message;
-        this.rating = rating;
+        this.rating = Objects.requireNonNull(rating, "rating must not be null");
         this.createdAt = Objects.requireNonNull(createdAt, "createdAt must not be null");
     }
 

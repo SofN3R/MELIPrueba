@@ -4,12 +4,7 @@ import com.ApiMELI.ApiMELI.application.model.ItemDetailData;
 import com.ApiMELI.ApiMELI.domain.exception.EntityNotFoundException;
 import com.ApiMELI.ApiMELI.domain.exception.InvariantViolationException;
 import com.ApiMELI.ApiMELI.domain.exception.ValidationException;
-import com.ApiMELI.ApiMELI.domain.model.AttributesView;
-import com.ApiMELI.ApiMELI.domain.model.Category;
-import com.ApiMELI.ApiMELI.domain.model.Image;
-import com.ApiMELI.ApiMELI.domain.model.ItemVariant;
-import com.ApiMELI.ApiMELI.domain.model.ProductReview;
-import com.ApiMELI.ApiMELI.domain.model.Seller;
+import com.ApiMELI.ApiMELI.domain.model.*;
 import com.ApiMELI.ApiMELI.domain.port.*;
 import org.springframework.stereotype.Service;
 
@@ -50,40 +45,43 @@ public final class ItemDetailUseCase {
 
     public Optional<ItemDetailData> execute(UUID itemId) {
         if (itemId == null) throw new ValidationException("id must not be null");
-        return itemRepository.findById(itemId).map(item -> {
-            Category category = categoryRepository.findById(item.getCategoryId()).orElseThrow(() -> new EntityNotFoundException("Category not found"));
-            Seller seller = sellerRepository.findById(item.getSellerId()).orElseThrow(() -> new EntityNotFoundException("Seller not found"));
 
-            // Related entities
-            List<Image> images = imageRepository.findAllByItemId(itemId);
-            List<ProductReview> reviews = reviewRepository.findAllByItemId(itemId);
+        Item item = itemRepository.findById(itemId)
+                .orElseThrow(() -> new EntityNotFoundException("Item with id: " + itemId + " not found"));
 
+        return Optional.of(buildDetail(item));
+    }
 
-            // if attributesView is null, fail
-            AttributesView attributesView = attributesViewRepository.findByItemId(itemId).orElse(null);
+    private ItemDetailData buildDetail(Item item) {
+        Category category = categoryRepository.findById(item.getCategoryId())
+                .orElseThrow(() -> new EntityNotFoundException("Category not found"));
+        Seller seller = sellerRepository.findById(item.getSellerId())
+                .orElseThrow(() -> new EntityNotFoundException("Seller not found"));
 
-            // if attributesView is null, then there are no variants
-            UUID attributeViewId = attributesView != null ? attributesView.getId() : null;
-            if (attributeViewId == null) {
-                throw new InvariantViolationException("AttributesView not found for item " + itemId);
-            }
-            List<ItemVariant> variants = itemVariantRepository.findAllByAttributeViewId(attributeViewId);
+        List<Image> images = imageRepository.findAllByItemId(item.getId());
+        List<ProductReview> reviews = reviewRepository.findAllByItemId(item.getId());
 
-            return new ItemDetailData(
-                    item.getId(),
-                    item.getName(),
-                    item.getPrice(),
-                    item.getDescription(),
-                    item.getStock(),
-                    item.getReturnWindowDays(),
-                    category,
-                    seller,
-                    item.getDelivery(),
-                    images,
-                    reviews,
-                    attributesView,
-                    variants
-            );
-        });
+        AttributesView attributesView = attributesViewRepository.findByItemId(item.getId()).orElse(null);
+        UUID attributeViewId = attributesView != null ? attributesView.getId() : null;
+        if (attributeViewId == null) {
+            throw new InvariantViolationException("AttributesView not found for item " + item.getId());
+        }
+        List<ItemVariant> variants = itemVariantRepository.findAllByAttributeViewId(attributeViewId);
+
+        return new ItemDetailData(
+                item.getId(),
+                item.getName(),
+                item.getPrice(),
+                item.getDescription(),
+                item.getStock(),
+                item.getReturnWindowDays(),
+                category,
+                seller,
+                item.getDelivery(),
+                images,
+                reviews,
+                attributesView,
+                variants
+        );
     }
 }

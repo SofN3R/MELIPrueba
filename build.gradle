@@ -38,9 +38,6 @@ dependencies {
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
-// Groovy
-
-
 tasks.named('test') {
 	useJUnitPlatform()
 }
